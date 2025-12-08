@@ -26,7 +26,7 @@
     <!-- • <a href="" target='_blank'>[TGRS]</a>  -->
     <!-- • <a href="https://ieeexplore.ieee.org/document/10930953" target='_blank'> [ISPRS] </a> -->
     • <a href="https://arxiv.org/abs/2510.08269" target='_blank'>[arXiv]</a>
-    • <a href="https://bitbucket.org/gianmarcoperantoni/aio2-multilabel/src/main/" target='_blank'>[Project]</a>
+    • <a href="https://github.com/rslab-unitrento/AdaGC" target='_blank'>[Project]</a>
     </h4>
 </div>
 
