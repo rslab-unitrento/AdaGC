@@ -1,0 +1,35 @@
+model_name: resnet50
+bands: rgb
+optimizer_name: adam
+loss_type: LL-Ct
+method: none
+schdt: none
+schdv: []
+epochs: 70
+dataset: AID
+single_kind: manual
+use_manual_single_labels: True
+data_root: /data/AID
+batch_size: 32
+num_workers: 4
+prefetch_factor: 2
+seed: 42
+seeds: [1, 42, 96]
+save_dir: /data/AID/AID_multilabel-sota-manual-spml-complete
+use_teacher_model: True
+log_dir: /data/AID/logs
+log_level: info
+wandb_pjn: AID_multilabel-sota-manual-spml-complete
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+
+lr: 0.0001
+delta_rel: 0.1
+lr_mul_factor: 100

@@ -1,0 +1,35 @@
+model_name: resnet50
+bands: rgb
+optimizer_name: adam
+loss_type: GR
+method: none
+schdt: none
+schdv: []
+epochs: 70
+dataset: AID
+data_root: /data/AID
+batch_size: 32
+num_workers: 8
+prefetch_factor: 2
+seed: 42
+seeds: [1, 42, 96]
+save_dir: /data/BigEarthNetV2_LMDB/AID_multilabel-sota-spml-complete
+use_teacher_model: True
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: AID_multilabel-sota-spml-complete
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+
+gr_linear_init: 0
+gr_beta: [0, -2, 2, -2]
+gr_alpha: [0.5, 2.0, 0.8, 0.2]
+gr_q: [0.01, 1.0]
+lr: 0.001

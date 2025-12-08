@@ -1,0 +1,37 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: RCML # [AN, IUN, AN-LS, WAN, EPR, ROLE, nnPU, LL-R, LL-Ct, LL-Cp]
+method: RCML
+schdt: none
+schdv: []
+epochs: 70
+dataset: BENv2
+single_kind: dominant
+data_root: /data/BigEarthNetV2_LMDB/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 12
+prefetch_factor: 2
+seeds: [1, 42, 96]
+save_dir: Results_rcml_BEN
+use_teacher_model: True
+log_dir: Logs
+log_level: info
+wandb_pjn: BigEarthNetV2-rcml
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+lr: 0.001
+
+rcml_start: 40
+rcml_end: 40
+rcml_miss_alpha: 1
+rcml_lambda2: 1
+rcml_lambda3: 0.1
+rcml_sigma: 10000.0

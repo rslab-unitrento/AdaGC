@@ -1,0 +1,38 @@
+model_name: resnet50
+bands: rgb
+optimizer_name: adam
+loss_type: LL-Cp
+method: none
+schdt: none
+schdv: []
+epochs: 10
+dataset: AID
+data_root: /data/AID
+batch_size: 32
+num_workers: 16
+prefetch_factor: 2
+seed: 42
+save_dir: /data/AID/AID_multilabel-sota-spml-tuning
+use_teacher_model: False
+log_dir: /data/AID/logs
+log_level: info
+wandb_pjn: AID_multilabel-sota-spml-tuning
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 0.5
+
+metric_columns: [Sval_ns_mAP, Sval_gt_mAP, Sval_ns_mf1, Sval_gt_mf1]
+target_metric: Sval_ns_mAP
+resources: # this is maximum for a single trial
+  cpu: 16 # this is maximum for a single trial
+  gpu: 1.0 # this is maximum for a single trial
+
+metaparameters:
+  lr: [0.0001, 0.0005, 0.001, 0.005, 0.01]
+  delta_rel: [0.1, 0.3, 0.5]
+  lr_mul_factor: [1, 10, 100]
+  

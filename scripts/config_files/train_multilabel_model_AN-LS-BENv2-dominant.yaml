@@ -1,0 +1,33 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: AN-LS
+method: none
+schdt: none
+schdv: []
+epochs: 70
+dataset: BENv2
+single_kind: dominant
+data_root: /data/BigEarthNetV2_LMDB/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 12
+prefetch_factor: 2
+seed: 42
+seeds: [1, 42, 96]
+save_dir: /data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-dominant-spml-complete
+use_teacher_model: True
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: BigEarthNetV2-sota-dominant-spml-complete
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+
+lr: 0.01
+label_smoothing: 0.0005

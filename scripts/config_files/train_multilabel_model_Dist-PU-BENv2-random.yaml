@@ -1,0 +1,42 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: Dist-PU
+method: Dist-PU
+schdt: cos
+schdv: [60]
+epochs: 70
+dataset: BENv2
+single_kind: random
+data_root: /data/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 24
+prefetch_factor: 2
+seed: 42
+seeds: [1, 42, 96]
+save_dir: /data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-random-spml-complete
+use_teacher_model: True
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: BigEarthNetV2-sota-random-spml-complete
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: False
+
+# wandb_resume_id: d1hgowcb
+# resume: /data/faststorage/gianmarcoperantoni/BigEarthNet/BigEarthNetV1-sota-spml-full/unit_Dist-PU_Dist-PU_tea0.999_hyp_ns_weakA/resnet34_lr0.0005_E70/checkpoints/last-epoch=34-step=18410.ckpt
+
+dpu_warmup_length: 30 # warmup stage length
+
+lr: 0.001
+dpu_warmup_mu: 0.0002
+dpu_base_entropy: 0.0002
+dpu_mixup_mu: 5
+dpu_mixup_entropy: 0.0004
+dpu_mixup_alpha: 1

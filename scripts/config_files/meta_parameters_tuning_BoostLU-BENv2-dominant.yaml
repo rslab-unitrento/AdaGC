@@ -1,0 +1,39 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: LL-Ct
+method: BoostLU
+schdt: none
+schdv: []
+epochs: 10
+dataset: BENv2
+single_kind: dominant
+data_root: /data/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 8
+prefetch_factor: 2
+seed: 42
+save_dir: /data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-dominant-spml-tuning
+use_teacher_model: False
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: BigEarthNetV2-sota-dominant-spml-tuning
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 0.2
+
+metric_columns: [Sval_ns_mAP, Sval_gt_mAP, Sval_ns_mf1, Sval_gt_mf1]
+target_metric: Sval_ns_mAP
+resources: # this is maximum for a single trial
+  cpu: 10 # this is maximum for a single trial
+  gpu: 0.3 # this is maximum for a single trial
+
+delta_rel: 0.1
+lr_mul_factor: 100
+metaparameters:
+  lr: [0.0005, 0.001, 0.005]
+  boostlu_alpha: [2, 4, 6]

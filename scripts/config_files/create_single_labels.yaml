@@ -1,0 +1,6 @@
+dataset_path: /data
+split: val
+seed: 914
+verify: true
+log_dir: ../logs
+log_level: info

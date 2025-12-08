@@ -1,0 +1,35 @@
+model_name: resnet50
+bands: rgb
+optimizer_name: adam
+loss_type: AN
+method: LCR
+schdt: none
+schdv: []
+epochs: 70
+dataset: AID
+data_root: /data/AID
+use_manual_single_labels: False
+batch_size: 32
+num_workers: 8
+prefetch_factor: 2
+seeds: [1, 42, 96]
+save_dir: Results_lcr_AID
+use_teacher_model: True
+log_dir: Logs
+log_level: info
+wandb_pjn: AID-new
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+lr: 0.001
+
+lcr_clip_type: RemoteCLIP
+lcr_alpha: 2
+lcr_similarity_type: dot
+lcr_similarity_normalize: True  

@@ -1,0 +1,43 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: LAC
+method: LAC
+schdt: cos
+schdv: [5, 5]
+epochs: 40
+dataset: BENv2
+single_kind: dominant
+data_root: /data/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 8
+prefetch_factor: 2
+seed: 42
+save_dir: /data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-dominant-spml-tuning
+use_teacher_model: False
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: BigEarthNetV2-sota-dominant-spml-tuning
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 0.1
+
+metric_columns: [Sval_ns_mAP, Sval_gt_mAP, Sval_ns_mf1, Sval_gt_mf1]
+target_metric: Sval_ns_mAP
+resources: # this is maximum for a single trial
+  cpu: 10 # this is maximum for a single trial
+  gpu: 0.3 # this is maximum for a single trial
+
+lac_epochs_1st_stage: 30
+lac_loss_weights: [1.0, 1.0] # corresponding to L_plc, L_lac, respectively (weight of L_an=1.0)
+lac_queue_size: 8192
+lac_temperature: 0.5
+
+metaparameters:
+  lr: [0.001, 0.005, 0.01]
+  lac_threshold1: [0.5, 0.7, 0.9]
+  lac_threshold2: [0.5, 0.7, 0.9]

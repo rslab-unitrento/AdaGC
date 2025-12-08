@@ -1,0 +1,39 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: GR
+method: none
+schdt: none
+schdv: []
+epochs: 70
+dataset: BENv2
+single_kind: dominant
+data_root: /data/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 24
+prefetch_factor: 2
+seed: 42
+seeds: [1, 42, 96]
+save_dir: /data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-dominant-spml-complete
+use_teacher_model: True
+log_dir: /data/BigEarthNetV2_LMDB/logs
+log_level: info
+wandb_pjn: BigEarthNetV2-sota-dominant-spml-complete
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1.0
+save_inv: 1
+use_strong_augmentation: True
+
+# resume: "/data/BigEarthNetV2_LMDB/BigEarthNetV2-sota-spml-full/unit_GR_tea0.999_hyp_ns/resnet34_lr0.001_E70/checkpoints/last-epoch=69-step=16240.ckpt"
+# wandb_resume_id: pnkiqnny
+
+gr_linear_init: 0
+gr_beta: [0, -2, 1, -20]
+gr_alpha: [0.5, 2.0, 0.9, 0.5]
+gr_q: [0.01, 1.0]
+lr: 0.001

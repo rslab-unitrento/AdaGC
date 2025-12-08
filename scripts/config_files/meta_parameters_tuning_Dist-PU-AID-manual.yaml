@@ -1,0 +1,45 @@
+model_name: resnet50
+bands: rgb
+optimizer_name: adam
+loss_type: Dist-PU
+method: Dist-PU
+schdt: cos
+schdv: [18]
+epochs: 20
+dataset: AID
+single_kind: manual
+use_manual_single_labels: True
+data_root: /data/AID
+batch_size: 32
+num_workers: 16
+prefetch_factor: 2
+seed: 42
+save_dir: /data/AID/AID_multilabel-sota-manual-spml-tuning
+use_teacher_model: False
+log_dir: /data/AID/logs
+log_level: info
+wandb_pjn: AID_multilabel-sota-manual-spml-tuning
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 0.5
+ray_resume: True
+
+metric_columns: [Sval_ns_mAP, Sval_gt_mAP, Sval_ns_mf1, Sval_gt_mf1]
+target_metric: Sval_ns_mAP
+resources: # this is maximum for a single trial
+  cpu: 32 # this is maximum for a single trial
+  gpu: 1.0 # this is maximum for a single trial
+
+dpu_warmup_length: 10 # warmup stage length
+
+metaparameters:
+  lr: [0.00005, 0.0005, 0.005]
+  dpu_warmup_mu: [0.0002, 0.002, 0.02]
+  dpu_base_entropy: [0.0002, 0.002, 0.02]
+  dpu_mixup_mu: [1, 5, 9]
+  dpu_mixup_entropy: [0.0004, 0.004, 0.04]
+  dpu_mixup_alpha: [1, 6, 10]

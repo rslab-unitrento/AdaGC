@@ -1,0 +1,37 @@
+model_name: resnet34
+bands: all
+optimizer_name: adam
+loss_type: AELR
+method: proposed
+schdt: none
+schdv: []
+epochs: 70
+dataset: BENv2
+single_kind: random
+data_root: /data/BigEarthNetV2_LMDB/BigEarthNetV2_LMDB
+batch_size: 512
+num_workers: 8
+prefetch_factor: 2
+seeds: [1, 42, 96]
+save_dir: Results_BEN
+use_teacher_model: True
+ema_alpha: 0.999
+log_dir: Logs
+log_level: info
+wandb_pjn: BigEarthNetv2-AdaGC
+wandb_entity: AIO2-multilabel
+wandb_mode: online
+accelerator: gpu
+num_devices: 1
+num_nodes: 1
+trainer_strategy: auto
+subset_proportion: 1
+save_inv: 1
+
+use_strong_augmentation: True
+lr: 0.001
+elr_beta: 0.8
+elr_lambda: 3
+elr_gamma: 0.5
+elr_mixup_alpha: 1
+proposed_check_buffer: 5
