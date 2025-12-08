@@ -38,8 +38,12 @@ Single- and multi-label annotation examples from (a) AID-multilabel and (b) refi
 </div>
 
 <ul style="list-style: none; padding-left: 0;">
-    <li>🔹 Single-Positive Multi-Label (SPML): SPML offers a scalable alternative to conventional multi-label annotation by assigning only one relevant label per image, while the model is expected to infer the full set of underlying labels. Although highly efficient and practical, this paradigm inherently introduces substantial ambiguity.</li>
-    <li>🔹 We propose Adaptive Gradient Calibration (AdaGC), a novel and generalizable SPML framework tailored to RS imagery to solve this issue.</li>
+    <div>
+    🔹 Single-Positive Multi-Label (SPML): SPML offers a scalable alternative to conventional multi-label annotation by assigning only one relevant label per image, while the model is expected to infer the full set of underlying labels. Although highly efficient and practical, this paradigm inherently introduces substantial ambiguity.
+    </div>
+    <div>
+    🔹 We propose Adaptive Gradient Calibration (AdaGC), a novel and generalizable SPML framework tailored to RS imagery to solve this issue.
+    </div>
 </ul>
 
 
