@@ -14,8 +14,8 @@
 </div>
 <div>
     <sup>1</sup>Technical University of Munich (TUM)&emsp;
-    <sup>3</sup>University of Trento&emsp;
-    <sup>2</sup>Munich Center for Machine Learning (MCML)&emsp;
+    <sup>2</sup>University of Trento&emsp;
+    <sup>3</sup>Munich Center for Machine Learning (MCML)&emsp;
 </div>
 <div>
     *equal contribution
